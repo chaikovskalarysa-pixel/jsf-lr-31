@@ -1,0 +1,31 @@
+<div class="container">
+  <h2>Продукти в магазині</h2>
+
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+
+ 
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="products.length === 0 && !successMessage">
+    Немає продуктів. Додай перший!
+  </div>
+
+  <ul>
+    <li *ngFor="let p of products">
+      <div>
+        <strong>{{ p.name }}</strong> — {{ p.price }} грн
+      </div>
+      <div>
+        <button class="delete-btn" (click)="delete(p._id!)">
+          Видалити
+        </button>
+      </div>
+    </li>
+  </ul>
+
+  <a routerLink="/add" class="add-btn">Додати новий продукт</a>
+</div>

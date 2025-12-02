@@ -1,0 +1,20 @@
+<div class="container">
+  <h2>{{ id ? 'Редагувати' : 'Додати' }} продукт</h2>
+
+  <form (ngSubmit)="save()">
+    <div>
+      <label>Назва:</label>
+      <input [(ngModel)]="product.name" name="name" required placeholder="Наприклад: Кава Арабіка" />
+    </div>
+
+    <div>
+      <label>Ціна (грн):</label>
+      <input [(ngModel)]="product.price" name="price" type="number" required min="1" placeholder="350" />
+    </div>
+
+    <button type="submit">Зберегти</button>
+    <button type="button" (click)="router.navigate(['/products'])">
+      Скасувати
+    </button>
+  </form>
+</div>
